@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Industrial Power Spec Reference | SpecSheet Audit</title>
+  <meta name="description" content="Source-linked cross-brand engineering specification comparisons for 30 kW single-to-three-phase converters and 100-1000 VDC industrial battery chargers, compiled strictly from public manufacturer datasheets.">
+  <link rel="canonical" href="https://specsheet-audit.github.io/industrial-power-spec-reference/">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">SPECSHEET<span>AUDIT</span> · Reference Index</a>
+      <nav aria-label="Primary navigation">
+        <a href="./single-to-three-phase-30kw/">30 kW Phase Converters</a>
+        <a href="./hv-dc-chargers-1000v/">100–1000 VDC Chargers</a>
+        <a href="https://github.com/specsheet-audit/industrial-power-spec-reference">GitHub Repo &amp; CSV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="card">
+      <h1>Industrial Power Spec Reference</h1>
+      <p class="meta">
+        <span class="badge">Last verified: 2026-12-23</span>
+        <span class="badge">Primary Sources Only</span>
+        <span class="badge">Static HTML + CSV</span>
+      </p>
+      <p>
+        <strong>SpecSheet Audit</strong> compiles comparable, source-linked technical specification tables for industrial power conversion equipment. Every figure is transcribed from publicly accessible manufacturer product pages, user manuals, or published PDF datasheets. Unpublished parameters are explicitly marked <code>not_published</code>, and legacy third-party specification conflicts are flagged rather than silently averaged.
+      </p>
+
+      <div class="grid-2">
+        <section class="callout">
+          <h3><a href="./single-to-three-phase-30kw/">1. 30 kW / 40 HP Single-Phase to Three-Phase Converters</a></h3>
+          <p>Compares <strong>Phase Perfect PT040</strong>, <strong>American Rotary AD40 / ADX40</strong>, <strong>Lingfran 30 kVA</strong>, <strong>ATO 30 kW</strong>, and <strong>SANDI SDT-30KW</strong> across same-voltage vs. isolated step-up topologies, single-phase input current, overload duration, voltage balance, and certification scope.</p>
+          <p><a href="./single-to-three-phase-30kw/">Open comparison table &rarr;</a> · <a href="https://github.com/specsheet-audit/industrial-power-spec-reference/blob/main/datasets/single-to-three-phase-30kw/specs.csv">CSV</a></p>
+        </section>
+
+        <section class="callout">
+          <h3><a href="./hv-dc-chargers-1000v/">2. 100–1000 VDC 3-Phase Industrial Battery Chargers (120 kW Class)</a></h3>
+          <p>Compares <strong>Infypower REG1K0135G2 / IDS120K3</strong>, <strong>Sinexcel SER100040K3B</strong>, <strong>UUGreenPower / Mida UR100040</strong>, <strong>EA Elektro-Automatik EA-PSB 11000-80</strong>, <strong>Chroma 62180D</strong>, and <strong>SANDI SD1K120P</strong> across 3P+PE input, constant-power knee voltage, peak efficiency, modularity, and IP limits.</p>
+          <p><a href="./hv-dc-chargers-1000v/">Open comparison table &rarr;</a> · <a href="https://github.com/specsheet-audit/industrial-power-spec-reference/blob/main/datasets/hv-dc-chargers-1000v/specs.csv">CSV</a></p>
+        </section>
+      </div>
+    </article>
+
+    <section class="card">
+      <h2>Methodology &amp; Disclosure</h2>
+      <ul>
+        <li><strong>Verification standard:</strong> Values are verified directly against live manufacturer pages or dated PDF datasheets as of <strong>2026-12-23</strong>. Full rules are documented in <a href="https://github.com/specsheet-audit/industrial-power-spec-reference/blob/main/METHODOLOGY.md">METHODOLOGY.md</a>.</li>
+        <li><strong>Relationship disclosure:</strong> SpecSheet Audit is maintained by an external technical documentation and research team that also provides technical content and documentation support to select industrial manufacturers included in these tables (including <strong>Zhejiang Sandi Electric Co., Ltd. / SANDI Electric</strong>). Both strengths and material limitations (such as missing NRTL listings, IP20 indoor boundaries, and efficiency gaps) are explicitly disclosed for every listed unit.</li>
+        <li><strong>Corrections:</strong> Manufacturers and field engineers may open an Issue or Pull Request on <a href="https://github.com/specsheet-audit/industrial-power-spec-reference/issues">GitHub</a> with a link to a current official datasheet to correct outdated entries or populate unpublished fields.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>SpecSheet Audit · Verified 2026-12-23 · All brand names and underlying specifications remain the property of their respective manufacturers. Confirm final ratings and regional certifications directly with the OEM prior to procurement.</p>
+  </footer>
+</body>
+</html>
