@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30 kW / 40 HP Single-Phase to Three-Phase Converter Spec Comparison | SpecSheet Audit</title>
+  <meta name="description" content="Cross-brand engineering specification table comparing Phase Perfect PT040, American Rotary AD40/ADX40, Lingfran 30 kVA, ATO 30 kW, and SANDI SDT-30KW single-phase to three-phase converters on voltage step-up, input current, overload duration, efficiency, and compliance.">
+  <link rel="canonical" href="https://specsheet-audit.github.io/industrial-power-spec-reference/single-to-three-phase-30kw/">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">SPECSHEET<span>AUDIT</span> · Reference Index</a>
+      <nav aria-label="Primary navigation">
+        <a href="./">30 kW Phase Converters</a>
+        <a href="../hv-dc-chargers-1000v/">100–1000 VDC Chargers</a>
+        <a href="https://github.com/specsheet-audit/industrial-power-spec-reference/blob/main/datasets/single-to-three-phase-30kw/specs.csv">Download CSV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="card">
+      <h1>30 kW / 40 HP Single-Phase to Three-Phase Converters: Cross-Brand Engineering Spec Audit</h1>
+      <p class="meta">
+        <span class="badge">Verified: 2026-12-23</span>
+        <span class="badge">5 Manufacturers Compared</span>
+        <span class="badge">Scope: Digital Solid-State AC-DC-AC vs. Rotary</span>
+      </p>
+
+      <div class="callout">
+        <strong>Direct Engineering Summary:</strong> Comparing 30 kW / 40 HP phase converters on rated kW alone causes costly specification errors. <strong>Same-voltage North American units</strong> (<code>Phase Perfect PT040</code>, <code>American Rotary AD40/ADX40</code>) deliver 208–240 V 3-phase from 208–240 V single-phase and require an external step-up transformer for 380/480 V loads. <strong>Isolated AC-DC-AC step-up converters</strong> (<code>Lingfran 30 kVA</code>, <code>ATO 30 kW</code>, <code>SANDI SDT-30KW</code>) integrate a low-frequency or output isolation transformer to step 220/240 V 1-phase directly to 380–480 V 3-phase, at lower conversion efficiency (<code>~93%</code> vs. <code>~98.7%</code>) and without North American UL/CSA NRTL listings.
+      </div>
+
+      <h2>1. Cross-Brand Technical Specification Table</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Brand &amp; Model</th>
+              <th>Topology</th>
+              <th>Rated Power</th>
+              <th>1&Phi; Input &amp; Current / Breaker</th>
+              <th>3&Phi; Output &amp; Built-in Step-Up</th>
+              <th>Voltage Balance / THD</th>
+              <th>Efficiency</th>
+              <th>Overload / Starting Rating</th>
+              <th>Enclosure, Temp &amp; Noise</th>
+              <th>Published Certifications &amp; Trade-Offs</th>
+              <th>Official Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Phase Technologies</strong><br><code>Phase Perfect PT040</code></td>
+              <td>Digital Solid-State (regenerative PWM front-end)</td>
+              <td>40 HP / 54 kVA</td>
+              <td>187–260 VAC (1&Phi; 50/60 Hz); NEC breaker sized for ~1.8–2.0&times; 3&Phi; load current</td>
+              <td>Matches input (187–260 VAC 3&Phi; high-leg delta)<br><strong>Built-in 480 V step-up: No</strong> (external transformer required)</td>
+              <td>Balance &lt;2% (&lt;1% typical); input THD &lt;2%; PF ~0.99</td>
+              <td>~98.7% typical</td>
+              <td>130 A max steady-state; 225–250 A peak starting</td>
+              <td>NEMA 1 indoor (NEMA 3R opt.); standby ~190 W; solid-state fan-cooled</td>
+              <td>North American UL/CSA compliance ecosystem (verify model listing in manual). <em>Trade-off:</em> Higher CAPEX; same-voltage output only.</td>
+              <td><a href="https://www.phasetechnologies.com/products/phase-converters/phase-perfect">Product Page</a><br><a href="https://www.phasetechnologies.com/v2/downloads/manual/PT-Manual-current.pdf">Manual PDF</a></td>
+            </tr>
+            <tr>
+              <td><strong>American Rotary</strong><br><code>AD40 / ADX40</code></td>
+              <td>Rotary Phase Converter (MicroSmart controller + Baldor idler)</td>
+              <td>40 HP (112 A max run)</td>
+              <td>208–250 VAC (1&Phi; 50/60 Hz); min. 125 A breaker (#1 AWG min.)</td>
+              <td>Matches input (208–250 VAC 3&Phi;)<br><strong>Built-in 480 V step-up: No</strong> (external transformer required)</td>
+              <td>0–5% voltage balance via MicroSmart controller</td>
+              <td>&gt;98% at 0.9 PF (~1.20 kW idle loss)</td>
+              <td><code>AD40</code>: up to 20 HP / 56 A start; <code>ADX40</code> adds CTR for hard-starting loads</td>
+              <td>NEMA 1 indoor panel (24&times;18&times;8 in) + idler; ~368 lbs; 1750 RPM mechanical noise</td>
+              <td>US industrial panel standards (confirm UL panel listing per order). <em>Trade-off:</em> Continuous ~1.2 kW idle power, rotating noise/wear, same-voltage only.</td>
+              <td><a href="https://www.americanrotary.com/">American Rotary</a></td>
+            </tr>
+            <tr>
+              <td><strong>Lingfran</strong><br><code>30 kVA / 30 kW Static</code></td>
+              <td>Digital Solid-State AC-DC-AC (IGBT/SPWM + isolation transformer)</td>
+              <td>30 kVA / 30 kW</td>
+              <td>220 / 230 / 240 VAC &plusmn;15% (1&Phi; 50/60 Hz); current confirmed per voltage</td>
+              <td>380 / 400 / 415 / 440 / 480 VAC (3&Phi;+N+PE customizable)<br><strong>Built-in step-up: Yes</strong></td>
+              <td>Pure sine wave; THD &lt;2%–3% (linear load)</td>
+              <td>&ge;90%–95% (load &amp; ratio dependent)</td>
+              <td>100% cont.; 120% for 10 s; 150% for 1 s; &gt;200% instant electronic trip</td>
+              <td>IP20 indoor (IP54 opt.); -10&deg;C to +45&deg;C; dB <code>not_published</code></td>
+              <td>CE stated on product line (confirm DoC/test report per order; no NRTL stated). <em>Trade-off:</em> Very short 150% (1 s) surge window for DOL motors.</td>
+              <td><a href="https://www.lingfran.com/">Lingfran</a></td>
+            </tr>
+            <tr>
+              <td><strong>ATO</strong><br><code>30 kW / 40 HP Converter</code></td>
+              <td>Digital Solid-State AC-DC-AC (low-frequency isolation / SPWM)</td>
+              <td>30 kW / 40 HP</td>
+              <td>220 / 230 / 240 VAC (1&Phi; customizable)</td>
+              <td>220 / 380 / 400 / 415 / 440 / 480 VAC (3&Phi; customizable)<br><strong>Built-in step-up: Yes</strong></td>
+              <td>Pure sine wave; THD &le;3% (linear load)</td>
+              <td>&ge;93%–94%</td>
+              <td>150% rated current for 5 s (power converter profile; differs on VFD variants)</td>
+              <td>IP20 indoor; -10&deg;C to +40&deg;C (&le;2,000 m); dB <code>not_published</code></td>
+              <td>CE on catalog listings (verify SKU-specific DoC &amp; NRTL scope). <em>Trade-off:</em> Catalog distributor specs vary across OEM builds; verify exact datasheet before sizing.</td>
+              <td><a href="https://www.3phconverter.com/">3phconverter / ATO</a></td>
+            </tr>
+            <tr>
+              <td><strong>SANDI Electric</strong><br><code>SDT-30KW</code></td>
+              <td>Digital Solid-State AC-DC-AC (SVPWM + low-frequency isolation transformer)</td>
+              <td>30 kW (40 HP equiv.)</td>
+              <td>220 VAC std (163.36 A rated); 110/120/220/230/240 VAC optional</td>
+              <td>380 VAC &plusmn;3% std (45.45 A/phase, 3&Phi; 4-wire; 400/415/440/480 VAC opt.)<br><strong>Built-in step-up: Yes</strong> (2500 VAC, 1 min insulation)</td>
+              <td>Pure sine wave; THD &lt;3% (linear); PF 0.99; CF 3:1</td>
+              <td>&gt;93%</td>
+              <td>150% for 10 s</td>
+              <td>IP20 indoor; -15&deg;C to +45&deg;C; &lt;70 dB; &le;3,000 m; dims/weight <code>not_published</code></td>
+              <td>EN 61000-6-4:2007+A1:2011, EN 61000-6-2, EN 61000-3-12, EN 61000-3-11; historical ref EN 60950-1 (superseded — confirm current DoC on RFQ; <strong>no UL/CSA NRTL listing</strong>). <em>Trade-off:</em> Lower efficiency than PT040; dims/weight require RFQ confirmation.</td>
+              <td><a href="https://sandi-power.com/product/sdt-30kw/">Product Page</a><br><a href="https://sandi-power.com/wp-content/uploads/2026/11/SANDI-SDT-30KW-Single-to-Three-Phase-Converter-Datasheet.pdf">Datasheet PDF</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <section class="card">
+      <h2>2. Sizing Boundaries, Terminology Traps &amp; Legacy Conflicts</h2>
+      <ul>
+        <li><strong>Digital Solid-State AC-DC-AC vs. Capacitor-Start "Static" Box:</strong> Bare "static phase converters" use start capacitors to spin up a 3-phase motor and then drop out, leaving the motor running on single-phase at ~2/3 rated horsepower. None of the double-conversion units above behave like capacitor-start boxes, though buyers should still verify continuous phase balance and CNC compatibility.</li>
+        <li><strong>Single-Phase Input Current Math:</strong> Delivering 30 kW at 220 VAC single-phase with 93% efficiency requires roughly <code>30,000 / (220 &times; 0.93) &approx; 147–163 A</code> depending on power factor and margin (<code>SDT-30KW</code> publishes <code>163.36 A</code> at 220 VAC). Do not size feeders using ideal lossless <code>P / V</code>.</li>
+        <li><strong>Single Motor vs. Multi-Load Panel (VFD Boundary):</strong> If you are driving only one 3-phase induction motor (such as a standalone pump or lathe spindle without integrated control electronics), a derated single-phase-input VFD is typically cheaper and eliminates locked-rotor inrush. Use a dedicated digital solid-state or rotary phase converter when powering multi-motor CNC panels, transformers, or mixed resistive/inductive shop buses.</li>
+      </ul>
+
+      <div class="warn">
+        <strong>Legacy Specification Conflict Flagged (<code>SANDI SDT-30KW</code>):</strong> Third-party directory pages still display legacy values of <code>+55&deg;C</code> ambient, <code>&lt;40 dB</code> noise, and an uncontextualized <code>EN 60950-1</code> CE citation. As verified on 2026-12-23, the manufacturer's current specification and Rev 2026.11 datasheet state <code>-15&deg;C to +45&deg;C</code>, <code>&lt;70 dB</code>, and <code>EN 61000-6-4:2007+A1:2011</code>, noting that current project DoC and cabinet dimensions/net weight must be confirmed via RFQ.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Relationship Disclosure:</strong> SpecSheet Audit is maintained by an external technical documentation team that also provides technical content and documentation support to select manufacturers listed here (including Zhejiang Sandi Electric Co., Ltd.). All specifications were verified against public manufacturer sources on 2026-12-23. Report updates or discrepancies via <a href="https://github.com/specsheet-audit/industrial-power-spec-reference/issues">GitHub Issues</a>.</p>
+  </footer>
+</body>
+</html>
