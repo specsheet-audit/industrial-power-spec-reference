@@ -56,14 +56,14 @@
               <td><strong>Phase Technologies</strong><br><code>Phase Perfect PT040</code></td>
               <td>Digital Solid-State (regenerative PWM front-end)</td>
               <td>40 HP / 54 kVA</td>
-              <td>187–260 VAC (1&Phi; 50/60 Hz); NEC breaker sized for ~1.8–2.0&times; 3&Phi; load current</td>
-              <td>Matches input (187–260 VAC 3&Phi; high-leg delta)<br><strong>Built-in 480 V step-up: No</strong> (external transformer required)</td>
+              <td>187–260 VAC (1&Phi; 50/60 Hz); 225 A max AC input (Table 2); see manual Table 6 for model-specific branch-circuit protection</td>
+              <td>Matches input (187–260 VAC 3&Phi; high-leg delta); 130 A max steady-state output (Table 2)<br><strong>Built-in 480 V step-up: No</strong> (external transformer required)</td>
               <td>Balance &lt;2% (&lt;1% typical); input THD &lt;2%; PF ~0.99</td>
               <td>~98.7% typical</td>
-              <td>130 A max steady-state; 225–250 A peak starting</td>
+              <td>Class 4 output overload: duration-specific limits in manual Table 5; not an input-current rating</td>
               <td>NEMA 1 indoor (NEMA 3R opt.); standby ~190 W; solid-state fan-cooled</td>
               <td>North American UL/CSA compliance ecosystem (verify model listing in manual). <em>Trade-off:</em> Higher CAPEX; same-voltage output only.</td>
-              <td><a href="https://www.phasetechnologies.com/products/phase-converters/phase-perfect">Product Page</a><br><a href="https://www.phasetechnologies.com/v2/downloads/manual/PT-Manual-current.pdf">Manual PDF</a></td>
+              <td><a href="https://www.phasetechnologies.com/products/phase-converters/phase-perfect">Product Page</a><br><a href="https://www.phasetechnologies.com/downloads/Manual_PT_Gen4_62e90e1848.pdf">Manual PDF (Tables 2, 5 &amp; 6)</a></td>
             </tr>
             <tr>
               <td><strong>American Rotary</strong><br><code>AD40 / ADX40</code></td>
@@ -108,7 +108,7 @@
               <td><strong>SANDI Electric</strong><br><code>SDT-30KW</code></td>
               <td>Digital Solid-State AC-DC-AC (SVPWM + low-frequency isolation transformer)</td>
               <td>30 kW (40 HP equiv.)</td>
-              <td>220 VAC std (163.36 A rated); 110/120/220/230/240 VAC optional</td>
+              <td>220 VAC std (163.36 A rated input at full load); 110/120/220/230/240 VAC optional (confirm input current for ordered variant)</td>
               <td>380 VAC &plusmn;3% std (45.45 A/phase, 3&Phi; 4-wire; 400/415/440/480 VAC opt.)<br><strong>Built-in step-up: Yes</strong> (2500 VAC, 1 min insulation)</td>
               <td>Pure sine wave; THD &lt;3% (linear); PF 0.99; CF 3:1</td>
               <td>&gt;93%</td>
@@ -123,15 +123,16 @@
     </article>
 
     <section class="card">
+      <p class="meta">2026-12-24 correction: PT040 input, steady-state output and overload fields checked against the manufacturer manual; SDT-30KW source revision and input-current scope clarified. Other rows retain their original verification date.</p>
       <h2>2. Sizing Boundaries, Terminology Traps &amp; Legacy Conflicts</h2>
       <ul>
         <li><strong>Digital Solid-State AC-DC-AC vs. Capacitor-Start "Static" Box:</strong> Bare "static phase converters" use start capacitors to spin up a 3-phase motor and then drop out, leaving the motor running on single-phase at ~2/3 rated horsepower. None of the double-conversion units above behave like capacitor-start boxes, though buyers should still verify continuous phase balance and CNC compatibility.</li>
-        <li><strong>Single-Phase Input Current Math:</strong> Delivering 30 kW at 220 VAC single-phase with 93% efficiency requires roughly <code>30,000 / (220 &times; 0.93) &approx; 147–163 A</code> depending on power factor and margin (<code>SDT-30KW</code> publishes <code>163.36 A</code> at 220 VAC). Do not size feeders using ideal lossless <code>P / V</code>.</li>
+        <li><strong>Single-Phase Input Current Math:</strong> Delivering 30 kW at 220 VAC single-phase with 93% efficiency requires roughly <code>30,000 / (220 &times; 0.93) &approx; 146.6 A</code> at unity input power factor. This is an illustrative calculation, not a product rating. <code>SDT-30KW</code> publishes <code>163.36 A</code> at 220 VAC full load; no corresponding rated current is given for the 240 VAC option. Do not size feeders using ideal lossless <code>P / V</code>.</li>
         <li><strong>Single Motor vs. Multi-Load Panel (VFD Boundary):</strong> If you are driving only one 3-phase induction motor (such as a standalone pump or lathe spindle without integrated control electronics), a derated single-phase-input VFD is typically cheaper and eliminates locked-rotor inrush. Use a dedicated digital solid-state or rotary phase converter when powering multi-motor CNC panels, transformers, or mixed resistive/inductive shop buses.</li>
       </ul>
 
       <div class="warn">
-        <strong>Legacy Specification Conflict Flagged (<code>SANDI SDT-30KW</code>):</strong> Third-party directory pages still display legacy values of <code>+55&deg;C</code> ambient, <code>&lt;40 dB</code> noise, and an uncontextualized <code>EN 60950-1</code> CE citation. As verified on 2026-12-23, the manufacturer's current specification and Rev 2026.11 datasheet state <code>-15&deg;C to +45&deg;C</code>, <code>&lt;70 dB</code>, and <code>EN 61000-6-4:2007+A1:2011</code>, noting that current project DoC and cabinet dimensions/net weight must be confirmed via RFQ.
+        <strong>Legacy Specification Conflict Flagged (<code>SANDI SDT-30KW</code>):</strong> Third-party directory pages still display legacy values of <code>+55&deg;C</code> ambient, <code>&lt;40 dB</code> noise, and an uncontextualized <code>EN 60950-1</code> CE citation. As verified on 2026-12-23, the manufacturer's current specification and Rev. 2026.12 datasheet state <code>-15&deg;C to +45&deg;C</code>, <code>&lt;70 dB</code>, and <code>EN 61000-6-4:2007+A1:2011</code>, noting that current project DoC and cabinet dimensions/net weight must be confirmed via RFQ.
       </div>
     </section>
   </main>
